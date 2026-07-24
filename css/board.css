@@ -60,6 +60,102 @@
 .token-count { display: block; margin-top: .25rem; font-weight: 900; }
 .token-name { display: block; margin-top: .125rem; color: var(--text-muted); font-size: .6875rem; }
 
+/* Coin stack token */
+.token.coin-stack {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 4.5rem;
+  padding: .75rem .5rem .5rem;
+  border: 1px solid var(--gem-color);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--gem-bg) 42%, var(--surface));
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+  overflow: visible;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.token.coin-stack:disabled { cursor: default; opacity: .45; }
+.token.coin-stack.is-selectable {
+  box-shadow: 0 0 .75rem color-mix(in srgb, var(--gem-color) 28%, transparent),
+              inset 0 0 0 .0625rem color-mix(in srgb, var(--gem-color) 30%, transparent);
+}
+.token.coin-stack.is-selectable:not(:disabled):hover {
+  transform: translateY(-.125rem);
+  box-shadow: 0 .125rem 1rem color-mix(in srgb, var(--gem-color) 40%, transparent),
+              inset 0 0 0 .0625rem color-mix(in srgb, var(--gem-color) 45%, transparent);
+}
+.token.coin-stack.is-selected {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 .1875rem rgb(216 173 85 / .22),
+              0 0 1.25rem color-mix(in srgb, var(--gem-color) 32%, transparent),
+              inset 0 0 0 .0625rem var(--gold-bright);
+  transform: translateY(-.2rem);
+}
+
+/* Count badge - top-left white circle */
+.coin-badge {
+  position: absolute;
+  top: -.45rem;
+  left: -.45rem;
+  z-index: 10;
+  min-width: 1.65rem;
+  height: 1.65rem;
+  padding: 0 .2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 .125rem .375rem rgb(0 0 0 / .38);
+}
+.coin-badge strong {
+  color: #111;
+  font-size: .75rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Coin stack visual container */
+.coin-stack-visual {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 auto .375rem;
+  height: calc(2.6rem + (var(--stack-count, 1) - 1) * .5rem);
+}
+
+/* Individual gem coin disc */
+.gem-coin {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2.5px solid var(--gem-color);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.25), transparent 55%), var(--gem-bg);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 .125rem .25rem rgb(0 0 0 / .28);
+}
+.gem-coin:nth-child(1) { top: calc((var(--stack-count, 1) - 1) * .5rem); z-index: 1; }
+.gem-coin:nth-child(2) { top: calc((var(--stack-count, 1) - 2) * .5rem); z-index: 2; }
+.gem-coin:nth-child(3) { top: 0; z-index: 3; }
+
+.coin-gem-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.4));
+}
+
+.coin-gem-name {
+  display: block;
+  margin-top: .125rem;
+  color: var(--text-muted);
+  font-size: .6875rem;
+  font-weight: 700;
+}
+
 .player-panel { border-top: .1875rem solid var(--player-color); }
 .player-heading { display: flex; align-items: center; justify-content: space-between; }
 .player-heading h2 { font-size: 1.25rem; }

@@ -36,7 +36,33 @@ export function createCardElement(card, { source = 'market', index = 0, legalBuy
 }
 
 export function createReservedCardElement(card, options) { const cardElement = createCardElement(card, { ...options, source: 'reserved' }); cardElement.classList.add('reserved-card'); return cardElement; }
-export function createGemToken(gem, count, { selectable = false, selectedCount = 0 } = {}) { const info = GEM_INFO[gem]; const token = node('button', `token token-stack ${gemClass(gem)} ${selectable ? 'is-legal' : ''} ${selectedCount ? 'is-selected' : ''}`); token.type = 'button'; token.dataset.gem = gem; token.disabled = !selectable; token.setAttribute('aria-label', `${info.name}，银行剩余 ${count}${selectedCount ? `，已选择 ${selectedCount} 枚` : ''}`); token.setAttribute('aria-pressed', String(selectedCount > 0)); const stack = node('span', 'gem-discs'); stack.style.setProperty('--stack-depth', String(Math.min(5, Math.ceil(count / 2)))); stack.append(gemIconElement(gem, 'token-gem-icon')); token.append(stack, node('strong', 'token-count', String(count)), node('span', 'token-name', `${info.name}${selectedCount ? ` · ${selectedCount}` : ''}`)); return token; }
+export function createGemToken(gem, count, { selectable = false, selectedCount = 0 } = { }) {
+  const info = GEM_INFO[gem];
+  const stackCount = Math.min(count, 3);
+
+  const token = node('button', `token coin-stack ${gemClass(gem)} ${selectable ? 'is-selectable' : ''} ${selectedCount ? 'is-selected' : ''}`);
+  token.type = 'button';
+  token.dataset.gem = gem;
+  token.disabled = !selectable;
+  token.setAttribute('aria-label', `${info.name}，银行剩余 ${count}${selectedCount ? `，已选择 ${selectedCount} 枚` : ''}`);
+  token.setAttribute('aria-pressed', String(selectedCount > 0));
+
+  const badge = node('span', 'coin-badge');
+  badge.append(node('strong', '', String(count)));
+
+  const stack = node('span', 'coin-stack-visual');
+  stack.style.setProperty('--stack-count', String(stackCount));
+  for (let i = 0; i < stackCount; i++) {
+    const coin = node('span', 'gem-coin');
+    coin.append(gemIconElement(gem, 'coin-gem-icon'));
+    stack.append(coin);
+  }
+
+  const name = node('span', 'coin-gem-name', `${info.name}${selectedCount ? ` · ${selectedCount}` : ''}`);
+
+  token.append(badge, stack, name);
+  return token;
+}
 
 export function createBoard() {
   const game = document.getElementById('game'); if (game.dataset.boardReady === 'true') return game; game.replaceChildren(); game.dataset.boardReady = 'true';
